@@ -186,6 +186,52 @@ main {
 	color: #4b5563;
 }
 
+.home-page .student-research {
+	margin: 1.2rem 0;
+	padding: 1rem 1.15rem;
+	border-left: 4px solid var(--link);
+	border-radius: 0 8px 8px 0;
+	background: #eff6ff;
+	scroll-margin-top: 1rem;
+}
+
+.student-research h2 {
+	margin: 0;
+	color: #173c72;
+	font-size: 1.15rem;
+	line-height: 1.35;
+}
+
+.student-research p {
+	margin: 0.4rem 0;
+	line-height: 1.55;
+}
+
+.student-contact {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1.25rem;
+}
+
+.student-contact a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	min-height: 2.4rem;
+	color: #1d4ed8;
+	font-weight: 600;
+}
+
+.student-contact a:hover,
+.student-contact a:focus-visible {
+	color: #15386a;
+}
+
+.student-contact a:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+}
+
 .home-page .site-header {
 	position: static;
 	border-bottom: 1px solid var(--line);
