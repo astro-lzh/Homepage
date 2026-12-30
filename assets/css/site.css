@@ -429,10 +429,30 @@ a:active * {
 	background-image: none !important;
 }
 
+.research-content li {
+	scroll-margin-top: 7rem;
+}
+
+.research-content li + li {
+	margin-top: 2rem;
+}
+
+.research-content figure {
+	margin: 0.9rem 0 0;
+}
+
+.research-content figure > a {
+	display: block;
+	width: fit-content;
+	max-width: 100%;
+	margin: 0 auto;
+	cursor: zoom-in;
+}
+
 .research-figure {
 	display: block;
-	width: min(100%, 240px);
-	margin: 0.9rem auto 0;
+	max-width: 100%;
+	height: auto;
 	border-radius: 8px;
 }
 

@@ -4,6 +4,7 @@
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<title>Research - Zhihui Li</title>
+	<meta name="description" content="Zhihui Li’s research on multiphase galactic winds, PEACOCK radiative transfer, turbulence, and the escape of ultraviolet light from galaxies." />
 	<link rel="stylesheet" href="assets/css/site.css" />
 	<style>
 		.research-content a,
@@ -44,38 +45,27 @@
 		<section>
 			<h2>Overview</h2>
 			<p>
-				My research focuses on understanding how galaxies evolve through the complex flows of gas that surround
-				them. Galaxies do not evolve in isolation; they are embedded in vast reservoirs of diffuse gas known as
-				the <strong>circumgalactic medium (CGM)</strong>. This multiphase environment acts as the interface between
-				galaxies and the larger cosmic web, regulating how gas accretes onto galaxies, how feedback-driven winds
-				carry material back into their halos, and ultimately how galaxies grow over cosmic time. A central goal
-				of my work is to uncover the physical processes that shape these gas flows and determine how they influence
-				star formation, chemical enrichment, and the long-term evolution of galaxies.
+				How efficiently do galactic winds carry gas, metals, and energy away from star-forming regions? The answer depends on both the
+				<strong>speed of the outflow</strong> and <strong>how far it extends</strong> into the circumgalactic medium (CGM).
+				Random motions can broaden a spectral line even when there is no net outflow.
+				Photons produced near the center of a galaxy can scatter off distant clouds, making a compact source look extended.
 			</p>
 			<p>
-				To address these questions, I develop physically motivated models and radiative-transfer (RT) frameworks
-				that connect theoretical descriptions of multiphase gas to detailed spectroscopic observations. Much of my
-				research focuses on interpreting <strong>Lyα and ultraviolet metal emission and absorption lines</strong>,
-				which encode rich information about the structure, kinematics, and physical conditions of galactic outflows
-				and the CGM. I combine analytical modeling, Monte Carlo RT simulations, and comparisons with spatially
-				resolved observations from instruments such as <strong>HST/COS</strong> and <strong>KCWI</strong> to extract
-				physical constraints from these complex spectral signatures.
+				I developed <a href="https://arxiv.org/abs/2603.06546">PEACOCK</a> to follow photons as they scatter within and between
+				parsec-scale clouds in a galactic wind. By modeling ultraviolet (UV) absorption and emission together, I can use
+				Lyα and metal lines to measure how gas in different ionization states moves through the halo.
+				In parallel, I use hydrodynamic simulations to study how cool clouds survive and accelerate in hot winds.
 			</p>
 			<p>
-				A central component of my recent work is the development of <strong>PEACOCK</strong>, a three-dimensional
-				Monte Carlo RT framework that jointly models Lyα and multiple UV metal lines within a unified multiphase
-				outflow model. Applied to deep UV spectra of nearby galaxies, this framework reveals how ion column
-				densities, bulk outflows, and turbulent motions shape observed line profiles and the energetics of galactic
-				winds. Complementary work using the <strong>ALPACA</strong> framework and related RT models has further
-				explored how metal absorption lines, Mg II emission, and Lyα halos trace the structure and dynamics of
-				clumpy multiphase gas around galaxies.
+				<strong>Spatially resolved spectra</strong> can distinguish winds that look almost identical in integrated light.
+				In one PEACOCK experiment, I let the column density of each cloud decrease with distance from the galaxy.
+				The integrated C II spectrum barely changed, but the outer halo grew much fainter in C II.
+				I plan to use spatially resolved Mg II emission to test whether clouds accelerate as they travel outward.
+				Farther out, where the emission fades, I can trace the gas in absorption against background galaxies and quasars.
 			</p>
 			<p>
-				More broadly, my research seeks to build a physically grounded picture of how
-				<strong>multiphase gas flows regulate galaxy evolution</strong>. By linking RT diagnostics, hydrodynamic
-				simulations, and spectroscopic observations, I aim to reveal how inflows, outflows, turbulence, and cloud
-				survival in the CGM govern the life cycle of baryons in galaxies, from nearby star-forming systems to the
-				early universe.
+				I’m also applying PEACOCK to <strong>JWST/NIRSpec</strong> spectra from the SPURS survey at
+				<i>z</i> ≃ 5–11 to study the kinematics of galactic winds during the epoch of reionization.
 			</p>
 		</section>
 
@@ -85,94 +75,137 @@
 
 		<section class="research-content">
 			<ul class="item-list">
-				<li>
-					<strong>PEACOCK: Multi-Ion Radiative Transfer of Galactic Winds</strong><br />
-					In <a href="https://arxiv.org/abs/2603.06546">Li et al. (2026a)</a> and
-					<a href="https://arxiv.org/abs/2603.06568">Li et al. (2026b)</a>, I developed PEACOCK, a 3D Monte Carlo RT framework that
-					jointly models Lyα and multiple UV metal lines in a unified multiphase outflow model. Applied to
-					deep HST/COS spectra of 50 nearby galaxies, PEACOCK shows how ion column densities, bulk outflows,
-					and turbulent motions shape observed line profiles and the energetics of galactic winds.
-					<br />
-					<img src="images/Schematic_CLASSY_new.pdf.png" alt="PEACOCK schematic" class="research-figure" style="width:500px;max-width:500px;height:auto;display:block;margin:0.9rem auto 0;" />
-					<p class="research-caption">
-						Schematic of the multiphase, clumpy radiative-transfer model PEACOCK, in which Lyα and UV metal-line photons emitted by a central star-forming galaxy propagate through a halo populated by outflowing, turbulent gas clumps in the circumgalactic medium (<a href="https://arxiv.org/abs/2603.06546">Li et al. 2026a</a>).
-					</p>
+				<li id="peacock">
+					<strong>Modeling Multiphase Galactic Winds with PEACOCK</strong><br />
+					In <a href="https://arxiv.org/abs/2603.06546">Li et al. (2026a)</a>, I introduced PEACOCK, a 3D Monte Carlo radiative transfer framework for <a href="images/Schematic_CLASSY_new.pdf.png" target="_blank" rel="noopener">clumpy, multiphase winds</a>.
+					To isolate the effect of random motions, I ran two models with the same cloud positions and bulk velocity profile.
+					The absorption extends to higher blueshifts in the model with larger random motions. Measuring the wind speed from the blue edge of the line alone would give a misleading result.
+					<figure>
+						<a href="images/peacock-cloud-motions.png" target="_blank" rel="noopener" title="Open full-size figure">
+							<img class="research-figure" src="images/peacock-cloud-motions.png" width="752" height="423" alt="A clumpy wind and two model Si II spectra. The purple profile extends to bluer velocities even though both models have the same bulk speed." />
+						</a>
+						<figcaption class="research-caption">
+							In this model, increasing the cloud velocity dispersion from 0 (cyan) to 50 km/s (purple) broadens the blue wing of Si II λ1260. The yellow path illustrates how a photon scatters between clouds.
+						</figcaption>
+					</figure>
 				</li>
-				<li>
-					<strong>Mg II and Lyα Radiative Transfer in LyC-Leaking Galaxies</strong><br />
-					In <a href="https://ui.adsabs.harvard.edu/abs/2025ApJ...991...49L/abstract">Li et al. (2025)</a>, I performed systematic RT modeling of Mg II emission in 33 low-redshift
-					Lyman-continuum-leaking galaxies using a multiphase, clumpy CGM model. The analysis identified two key
-					indirect tracers of strong LyC escape: high Mg II clump outflow velocities and low Mg II column
-					densities.
-					<br />
-					<img src="images/vmax_NmgII_updated.pdf.png" alt="Mg II velocity-column relation" class="research-figure" style="width:500px;max-width:500px;height:auto;display:block;margin:0.9rem auto 0;" />
-					<p class="research-caption">
-						Relation between clump outflow velocity and Mg II column density from Mg II RT modeling of LyC-leaking galaxies, showing that strong LyC escape occurs preferentially in systems with high Mg II outflow velocities and low Mg II column densities (<a href="https://ui.adsabs.harvard.edu/abs/2025ApJ...991...49L/abstract">Li et al. 2025</a>).
-					</p>
+				<li id="spectral-fitting">
+					<strong>Measuring Wind Properties with Neural Networks</strong><br />
+					Fitting a single spectrum can take hundreds of thousands of model evaluations. I train deep neural networks on
+					<a href="https://peacock-rt.readthedocs.io/en/latest/">PEACOCK simulations</a> to predict UV line profiles in milliseconds during Bayesian inference.
+					When a fit reaches the edge of the training set, I use AI agents to coordinate new simulations, retrain the network, and repeat the fit.
+					I check each best fit with an independent Monte Carlo calculation.
+					<figure>
+						<a href="images/peacock-si-ii-fit.png" target="_blank" rel="noopener" title="Open full-size figure">
+							<img class="research-figure" src="images/peacock-si-ii-fit.png" width="752" height="423" loading="lazy" alt="Hubble spectra of the Si II doublet in J1428+1653 with a neural network fit, an independent radiative transfer calculation, and posterior distributions." />
+						</a>
+						<figcaption class="research-caption">
+							The neural network fit (orange) and the direct calculation (dashed green) agree closely for J1428+1653. The Si II doublet constrains both the peak outflow speed and the column density per cloud.
+						</figcaption>
+					</figure>
 				</li>
-				<li>
-					<strong>Metal-Line Diagnostics of Multiphase Outflows</strong><br />
-					In <a href="https://ui.adsabs.harvard.edu/abs/2024MNRAS.529..444L/abstract">Li et al. (2024)</a>, I developed ALPACA, a semi-analytic RT framework for
-					modeling UV metal absorption lines arising from clumpy, turbulent galactic environments. The model
-					links observed low-ionization absorption profiles to the physical structure and kinematics of
-					multiphase outflows, enabling constraints on cloud covering fractions, velocity fields, and turbulent
-					motions in the CGM.
-					<br />
-					<img src="images/schematic_new_ALPACA.pdf.png" alt="ALPACA schematic" class="research-figure" style="width:420px;max-width:420px;height:auto;display:block;margin:0.9rem auto 0;" />
-					<p class="research-caption">
-						Schematic of ALPACA, a non-Sobolev, semi-analytic RT framework for metal absorption lines that models both down-the-barrel galaxy spectra and off-sightline absorption (e.g., EW vs. impact parameter) to probe the structure and kinematics of multiphase outflows (<a href="https://ui.adsabs.harvard.edu/abs/2024MNRAS.529..444L/abstract">Li et al. 2024</a>).
-					</p>
+				<li id="wind-kinematics">
+					<strong>The Role of Turbulence in Galactic Winds</strong><br />
+					I modeled <a href="https://arxiv.org/abs/2603.06546">220 UV line profiles</a> in HST/COS spectra of 50 nearby star-forming galaxies,
+					including 45 from the COS Legacy Archive Spectroscopic Survey (CLASSY). Outflow speeds inferred from low- and
+					high-ionization metal lines track each other closely across the sample. In <a href="https://arxiv.org/abs/2603.06568">Li et al. (2026b)</a>,
+					I found that random motions often rival or exceed the bulk outflow speed. With both motions included, the kinetic power of the cool and warm wind closely tracks the mechanical power supplied by star formation.
+					<figure>
+						<a href="images/wind-kinematics.png" target="_blank" rel="noopener" title="Open full-size figure">
+							<img class="research-figure" src="images/wind-kinematics.png" width="752" height="423" loading="lazy" alt="Ratios of random speed to peak outflow speed for six gas tracers. More than half of the galaxies measured in each metal tracer have ratios above one." />
+						</a>
+						<figcaption class="research-caption">
+							Each point represents one galaxy measured with a given tracer. Above the dashed line, random motions exceed the peak outflow speed. The fraction ranges from 35% for neutral hydrogen to 71% for Si IV.
+						</figcaption>
+					</figure>
 				</li>
-				<li>
-					<strong>Spatially Resolved Lyα Halo Modeling</strong><br />
-					In <a href="https://ui.adsabs.harvard.edu/abs/2021MNRAS.502.2389L/abstract">Li et al. (2021)</a>,
-					<a href="https://ui.adsabs.harvard.edu/abs/2022MNRAS.513.3414L/abstract">Li et al. (2022)</a>, and
-					<a href="https://ui.adsabs.harvard.edu/abs/2023ApJ...953..118E/abstract">Erb et al. (2023)</a>, I modeled spatially resolved Lyα spectra in extended halos using RT simulations
-					and KCWI observations. These studies showed how variations in Lyα line profiles across halos arise from
-					scattering in multiphase gas with both outflowing and inflowing components, supporting a "central
-					powering + scattering" origin of Lyα halos.
-					<br />
-					<img src="images/erb23.pdf.png" alt="Spatially resolved Lyalpha escape schematic" class="research-figure" style="width:500px;max-width:500px;height:auto;display:block;margin:0.9rem auto 0;" />
-					<p class="research-caption">
-						Schematic showing Lyα photon escape from a clumpy multiphase CGM at different impact parameters, illustrating that photons escaping at larger impact parameters encounter lower H I column densities due to decreasing clump covering fraction at large radii and experience smaller projected outflow velocities along their paths (<a href="https://ui.adsabs.harvard.edu/abs/2023ApJ...953..118E/abstract">Erb et al. 2023</a>).
-					</p>
+				<li id="ionizing-radiation">
+					<strong>What C IV and Mg II Reveal About Ionizing Radiation</strong><br />
+					In <a href="https://arxiv.org/abs/2609.11497">Li et al. (2026c)</a>, I modeled the C IV doublet in 18 nearby star-forming galaxies.
+					Resonantly scattered photons can fill in an absorption trough or emerge outside the observing aperture.
+					Even a galaxy that produces strong C IV emission can therefore appear to have a weak line, complicating estimates of its ionizing radiation field.
+					In a separate study, I modeled Mg II in 33 galaxies that leak Lyman continuum (LyC) radiation and Lyα in a subset of six
+					(<a href="https://ui.adsabs.harvard.edu/abs/2025ApJ...991...49L/abstract">Li et al. 2025</a>).
+					<figure>
+						<a href="images/vmax_NmgII_updated.pdf.png" target="_blank" rel="noopener" title="Open full-size figure">
+							<img class="research-figure" src="images/vmax_NmgII_updated.pdf.png" width="500" loading="lazy" alt="Maximum cloud outflow speed versus Mg II column density for galaxies that leak ionizing radiation." />
+						</a>
+						<figcaption class="research-caption">
+							The strongest LyC leakers in this sample have both high outflow speeds and low Mg II column densities. The two quantities alone do not uniquely determine the escape fraction.
+						</figcaption>
+					</figure>
 				</li>
-				<li>
-					<strong>Lyα Radiative Transfer in Clumpy Multiphase Media</strong><br />
-					In <a href="https://ui.adsabs.harvard.edu/abs/2022MNRAS.513.5034L/abstract">Li &amp; Gronke (2022)</a>, I investigated how Lyα spectra emerging from clumpy multiphase media relate to
-					commonly used shell-model fits. By performing RT calculations in physically
-					motivated CGM geometries, this work clarified why simple shell models often reproduce observed Lyα
-					spectra and how their parameters relate to the underlying gas structure and kinematics.
-					<br />
-					<img src="images/Schematic_shell_clumpy.pdf.png" alt="Shell model versus clumpy CGM schematic" class="research-figure" style="width:620px;max-width:620px;height:auto;display:block;margin:0.9rem auto 0;" />
-					<p class="research-caption">
-						Schematic comparing the Lyα shell model with multiphase clumpy CGM models, emphasizing that shell-model parameters inferred from spectral fitting should be interpreted as effective representations of radiative transfer in a realistic clumpy medium rather than literal physical quantities (<a href="https://ui.adsabs.harvard.edu/abs/2022MNRAS.513.5034L/abstract">Li &amp; Gronke 2022</a>).
-					</p>
+				<li id="alpaca">
+					<strong>Tracing Cool Gas Along Multiple Sightlines</strong><br />
+					Does an absorption velocity tell us where a cloud is? In <a href="https://ui.adsabs.harvard.edu/abs/2024MNRAS.529..444L/abstract">Li et al. (2024)</a>, I developed ALPACA,
+					a semi-analytic model of metal absorption in a clumpy CGM. I modeled C II absorption against galaxies’ own starlight
+					together with measurements along sightlines to background galaxies. Clouds at very different radii can absorb at the same observed velocity.
+					<figure>
+						<a href="images/schematic_new_ALPACA.pdf.png" target="_blank" rel="noopener" title="Open full-size figure">
+							<img class="research-figure" src="images/schematic_new_ALPACA.pdf.png" width="420" loading="lazy" alt="The ALPACA model shows sightlines toward a central galaxy and toward background sources at different projected distances." />
+						</a>
+						<figcaption class="research-caption">
+							A background galaxy provides a second view of the halo. Measuring how absorption weakens with projected distance helps constrain the radial distribution of clouds.
+						</figcaption>
+					</figure>
 				</li>
-				<li>
-					<strong>Cool Cloud Survival in the Circumgalactic Medium</strong><br />
-					In <a href="https://ui.adsabs.harvard.edu/abs/2020MNRAS.492.1841L/abstract">Li et al. (2020)</a>, I performed a large suite of hydrodynamic simulations of cool clouds interacting
-					with hot halo gas and identified distinct cloud-evolution regimes. The work established scaling
-					relations for cloud survival times and clarified the conditions under which cool CGM structures can
-					persist in galactic halos.
-					<br />
-					<img src="images/Diff_Physics.png" alt="Density slices of cool cloud simulations" class="research-figure" style="width:760px;max-width:760px;height:auto;display:block;margin:0.9rem auto 0;" />
-					<p class="research-caption">
-						Density slices from simulations of a cool cloud moving through a hot wind, showing how radiative cooling, magnetic fields, thermal conduction, viscosity, and self-shielding influence the evolution and survival of multiphase CGM clouds (<a href="https://ui.adsabs.harvard.edu/abs/2020MNRAS.492.1841L/abstract">Li et al. 2020</a>).
-					</p>
+				<li id="lyalpha-halos">
+					<strong>Spatially Resolved Lyα Halos</strong><br />
+					I used the Keck Cosmic Web Imager (KCWI) to study two giant Lyα nebulae, <a href="https://ui.adsabs.harvard.edu/abs/2021MNRAS.502.2389L/abstract">SSA22 LAB1</a> and
+					<a href="https://ui.adsabs.harvard.edu/abs/2022MNRAS.513.3414L/abstract">SSA22 LAB2</a>, at <i>z</i> ≃ 3.1.
+					In LAB1, random cloud motions could explain much of the observed line width. With
+					<a href="https://ui.adsabs.harvard.edu/abs/2023ApJ...953..118E/abstract">Dawn Erb and collaborators</a>, I modeled how Lyα spectra change
+					across galaxy halos at <i>z</i> ∼ 2. This helped reconcile the wind speeds inferred from Lyα emission and low-ionization metal absorption.
+					<figure>
+						<a href="images/erb23.pdf.png" target="_blank" rel="noopener" title="Open full-size figure">
+							<img class="research-figure" src="images/erb23.pdf.png" width="500" loading="lazy" alt="Paths of Lyα photons escaping a clumpy galaxy halo at different projected distances." />
+						</a>
+						<figcaption class="research-caption">
+							In this model, Lyα photons escaping at larger projected radii encounter fewer clouds with smaller line-of-sight velocities.
+						</figcaption>
+					</figure>
 				</li>
-				<li>
-					<strong>Interstellar Medium Evolution in Post-Starburst Galaxies</strong><br />
-					In <a href="https://ui.adsabs.harvard.edu/abs/2019ApJ...879..131L/abstract">Li et al. (2019)</a>, I investigated how the dust and molecular gas content of post-starburst galaxies
-					evolve after the shutdown of intense star formation. Using multiwavelength observations of 58 systems,
-					the study showed that both dust and molecular gas decline over time while star formation decreases even
-					more rapidly, indicating that quenching is associated with a reduction in star-forming efficiency rather
-					than simply the removal of gas.
-					<br />
-					<img src="images/PSB.pdf.png" alt="Specific dust mass versus post-burst age" class="research-figure" style="width:540px;max-width:540px;height:auto;display:block;margin:0.9rem auto 0;" />
-					<p class="research-caption">
-						Specific dust mass versus post-burst age for post-starburst galaxies, showing a clear decline in dust content over time and implying a dust depletion timescale of ≈200 Myr, comparable to the molecular gas depletion timescale (<a href="https://ui.adsabs.harvard.edu/abs/2019ApJ...879..131L/abstract">Li et al. 2019</a>).
-					</p>
+				<li id="lyalpha-shells">
+					<strong>Lyα Radiative Transfer in Clumpy Gas</strong><br />
+					Why can a simple expanding shell reproduce Lyα spectra from gas distributed in many clouds?
+					In <a href="https://ui.adsabs.harvard.edu/abs/2022MNRAS.513.5034L/abstract">Li &amp; Gronke (2022)</a>, we compared radiative transfer calculations in both geometries.
+					We showed how cloud motions affect the fitted shell parameters and identified combinations of gas properties that yield similar spectra.
+					<figure>
+						<a href="images/Schematic_shell_clumpy.pdf.png" target="_blank" rel="noopener" title="Open full-size figure">
+							<img class="research-figure" src="images/Schematic_shell_clumpy.pdf.png" width="620" loading="lazy" alt="Comparison of an expanding shell with cool clouds embedded in a hotter medium." />
+						</a>
+						<figcaption class="research-caption">
+							Clouds moving at different velocities can broaden a line in much the same way as a higher effective temperature in a uniform shell.
+						</figcaption>
+					</figure>
+				</li>
+				<li id="cloud-survival">
+					<strong>Cool Cloud Survival in Hot Winds</strong><br />
+					A hot wind can evaporate a cool cloud, break it into fragments, or help it grow as shocked wind material cools and joins the cloud.
+					In <a href="https://ui.adsabs.harvard.edu/abs/2020MNRAS.492.1841L/abstract">Li et al. (2020)</a>, I used hydrodynamic simulations to show how cooling and thermal conduction
+					help determine which outcome occurs. I derived a scaling relation for cloud lifetimes from the properties of the cloud and the surrounding gas.
+					<figure>
+						<a href="images/Diff_Physics.png" target="_blank" rel="noopener" title="Open full-size figure">
+							<img class="research-figure" src="images/Diff_Physics.png" width="760" loading="lazy" alt="Density slices of a cool cloud in a hot wind with different physical processes included." />
+						</a>
+						<figcaption class="research-caption">
+							Density slices show how a cloud evolves as the simulations include different combinations of radiative cooling, magnetic fields, thermal conduction, viscosity, and self-shielding.
+						</figcaption>
+					</figure>
+				</li>
+				<li id="post-starburst">
+					<strong>Dust and Molecular Gas in Post-Starburst Galaxies</strong><br />
+					What happens to the fuel for star formation after a starburst ends? In <a href="https://ui.adsabs.harvard.edu/abs/2019ApJ...879..131L/abstract">Li et al. (2019)</a>, I combined observations of 58 post-starburst galaxies across multiple wavelengths.
+					I found that dust and molecular gas decline over time.
+					Star formation fades even faster, suggesting that galaxies also become less efficient at turning the remaining gas into stars.
+					<figure>
+						<a href="images/PSB.pdf.png" target="_blank" rel="noopener" title="Open full-size figure">
+							<img class="research-figure" src="images/PSB.pdf.png" width="540" loading="lazy" alt="Specific dust mass decreases with time since the end of a starburst." />
+						</a>
+						<figcaption class="research-caption">
+							The dust mass relative to stellar mass declines on a timescale of about 200 million years, comparable to the depletion time of the molecular gas.
+						</figcaption>
+					</figure>
 				</li>
 			</ul>
 		</section>
